@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hargeisa POS — Point of Sale</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">H</div>
+      <div>
+        <h1>Hargeisa POS</h1>
+        <p>Point of Sale &middot; Hargeisa</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="Sales history summary">
+      <div class="stat">
+        <span class="stat-label">Sales</span>
+        <strong id="salesCount">0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Revenue</span>
+        <strong id="salesTotal">$0.00</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: products -->
+    <section class="panel products-panel" aria-labelledby="productsHeading">
+      <div class="panel-head">
+        <h2 id="productsHeading">Products</h2>
+        <p>Tap a product to add it to the cart.</p>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+
+      <form id="addProductForm" class="add-product" autocomplete="off">
+        <h3>Add New Product</h3>
+        <div class="form-row">
+          <label>
+            Name
+            <input id="productName" type="text" placeholder="e.g. Mineral Water 1L" required maxlength="60" />
+          </label>
+          <label>
+            Price (USD)
+            <input id="productPrice" type="number" placeholder="0.00" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            Category
+            <input id="productCategory" type="text" placeholder="General" maxlength="30" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-secondary">+ Add Product</button>
+        <p id="productFormMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Right: cart -->
+    <aside class="panel cart-panel" aria-labelledby="cartHeading">
+      <div class="panel-head">
+        <h2 id="cartHeading">Current Sale</h2>
+        <p id="cartSummary">Cart is empty.</p>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">$0.00</strong>
+        </div>
+        <div class="total-row grand">
+          <span>Total</span>
+          <strong id="total">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="payment">
+        <label for="cashReceived">Cash Received (USD)</label>
+        <input id="cashReceived" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal" />
+        <div class="total-row change-row">
+          <span>Change</span>
+          <strong id="change">$0.00</strong>
+        </div>
+        <p id="paymentMessage" class="form-message" role="status"></p>
+      </div>
+
+      <div class="cart-actions">
+        <button id="clearCartBtn" type="button" class="btn btn-ghost">Clear Cart</button>
+        <button id="checkoutBtn" type="button" class="btn btn-primary">Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Receipt modal -->
+  <div id="receiptModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="receiptHeading">
+    <div class="modal-backdrop" data-close-receipt></div>
+    <div class="modal-card">
+      <div id="receipt" class="receipt">
+        <h2 id="receiptHeading">Hargeisa POS</h2>
+        <p class="receipt-sub">Hargeisa &middot; Receipt</p>
+        <p id="receiptMeta" class="receipt-meta"></p>
+        <hr />
+        <div id="receiptItems"></div>
+        <hr />
+        <div class="total-row"><span>Subtotal</span><strong id="receiptSubtotal"></strong></div>
+        <div class="total-row grand"><span>Total</span><strong id="receiptTotal"></strong></div>
+        <div class="total-row"><span>Cash Received</span><strong id="receiptCash"></strong></div>
+        <div class="total-row"><span>Change</span><strong id="receiptChange"></strong></div>
+        <hr />
+        <p class="receipt-thanks">Thank you for shopping with us.</p>
+      </div>
+      <div class="modal-actions">
+        <button id="printReceiptBtn" type="button" class="btn btn-secondary">Print Receipt</button>
+        <button id="closeReceiptBtn" type="button" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Hargeisa POS &middot; Built by Abdifatax Omer Aden, Hargeisa</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
